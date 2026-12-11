@@ -24,7 +24,7 @@ Tickets, pull requests, ADRs, docs and questions use plain words and the glossar
 
 ### Branching
 
-One branch per ticket, `<type>/<issue-number>-<slug>` (`<type>/<slug>` without a ticket), in its own worktree under `.worktrees/`, cut from a fresh `origin/main`: another session may be working in the main checkout. Commits never land directly on `main`.
+One branch per ticket, `<type>/<issue-number>-<slug>` (`<type>/<slug>` without a ticket), in its own worktree under `.worktrees/`, cut from a fresh `origin/main` (work that builds on another branch, such as a prototype branch, starts from that branch): another session may be working in the main checkout. Commits never land directly on `main`.
 
 ### Pull requests
 
