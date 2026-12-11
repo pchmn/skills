@@ -7,7 +7,7 @@ Triage keeps three states (`needs-triage`, `ready-for-agent`, `wontfix`) for iss
 - `skills/engineering/triage/AGENT-BRIEF.md`: the opening paragraph ("what the issue's body becomes"); the examples removed (the principles keep their good and bad lines)
 - `skills/engineering/setup-matt-pocock-skills/triage-labels.md` and `docs/agents/triage-labels.md`: the three-state table with categories
 - `skills/engineering/setup-matt-pocock-skills/SKILL.md`: "three canonical triage states and the two categories"; the "PRs as a request surface" sentence removed from Section A
-- `skills/engineering/setup-matt-pocock-skills/issue-tracker-github.md` and `issue-tracker-gitlab.md`: `--label <state>`, "Rewrite an issue's body"; the "request surface" sections removed
+- `skills/engineering/setup-matt-pocock-skills/issue-tracker-github.md` and `issue-tracker-gitlab.md`: `--label <state>`; the "request surface" sections removed
 - `skills/engineering/setup-matt-pocock-skills/issue-tracker-local.md`: "`Status:` and `Category:` lines"
 - `skills/engineering/to-tickets/SKILL.md`: "its category label"; `**Category:**` in the local ticket template
 - `skills/engineering/to-spec/SKILL.md`: "the `enhancement` category label"
