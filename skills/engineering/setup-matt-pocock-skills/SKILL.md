@@ -31,13 +31,13 @@ Look at the current repo to understand its starting state. Read whatever exists;
 - `.github/ISSUE_TEMPLATE/` and `.github/pull_request_template.md`: does the repo already have a ticket or a pull request template?
 - `.scratch/`: a sign that a local-markdown issue tracker convention is already in use
 - Is the `triage` skill installed? (a `triage` skill folder alongside this one, or `triage` in your available skills.) This decides whether Section B runs at all.
-- Monorepo signals: a `pnpm-workspace.yaml`, a `workspaces` field in `package.json`, or a populated `packages/*` with its own `src/`. These are present only in a genuinely large multi-package repo; their absence means single-context, which is almost every repo.
+- [Bounded contexts](https://martinfowler.com/bliki/BoundedContext.html), in the DDD sense. Almost every repo has just one.
 
 ### 2. Present findings and ask
 
 Summarise what's present and what's missing. Then take the sections in order. One section, one answer, then the next.
 
-Lead each section with the recommended answer so the user can accept it in a word. Give a one-line explainer only when the choice genuinely branches; skip the section entirely when exploration already settled it (Section B when `triage` isn't installed, Section C when there's no monorepo).
+Lead each section with the recommended answer so the user can accept it in a word. Give a one-line explainer only when the choice genuinely branches; skip the section entirely when exploration already settled it (Section B when `triage` isn't installed, Section C when there's only one bounded context).
 
 **Section A: Issue tracker.**
 
@@ -64,7 +64,7 @@ The defaults are the three canonical states and the two categories, each label s
 
 **Section C: Domain docs.** Default to **single-context** (one `GLOSSARY.md` + `docs/adr/` at the repo root). This fits almost every repo; write it without asking.
 
-Offer **multi-context** (a root `GLOSSARY-MAP.md` pointing to per-context `GLOSSARY.md` files) only when exploration found monorepo signals. Then confirm which layout they want.
+Offer **multi-context** (a root `GLOSSARY-MAP.md` pointing to per-context `GLOSSARY.md` files) only when exploration found several bounded contexts. Then confirm which layout they want.
 
 ### 3. Confirm and edit
 
@@ -117,6 +117,6 @@ A template the repo already has belongs to the repo: leave it as it is, on a re-
 
 ### 5. Done
 
-Tell the user the setup is complete and which engineering skills will now read from these files. Mention they can edit `docs/agents/*.md` directly later; re-running this skill switches issue trackers, or re-syncs the house conventions after the skills were updated.
+Tell the user the setup is complete. Mention they can edit `docs/agents/*.md` directly later; re-running this skill switches issue trackers, or re-syncs the house conventions after the skills were updated.
 
 When the repo has no `docs/conventions/` and `code-layout` is installed, end by telling the user to run `/code-layout` to lay out its code. That skill writes `docs/conventions/` and the repo's own `### Conventions` sub-block; this one writes neither.

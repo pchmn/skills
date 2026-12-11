@@ -13,6 +13,8 @@ Triage keeps three states (`needs-triage`, `ready-for-agent`, `wontfix`) for iss
 - `skills/engineering/to-spec/SKILL.md`: "the `enhancement` category label"
 - `skills/engineering/ask-matt/SKILL.md`: "Triage is for issues still labelled `needs-triage`"
 - `docs/engineering/triage.md`: rewritten whole
+- `skills/engineering/triage/OUT-OF-SCOPE.md`: deleted
+- `skills/engineering/setup-matt-pocock-skills/issue-tracker-gitlab.md`: `--label "<state>,<category>"`, "Rewrite an issue's description"; "Merge requests as a triage surface" removed
 - `docs/engineering/to-tickets.md`, `docs/engineering/setup-matt-pocock-skills.md`: the state and label wording
 
 ## On conflict

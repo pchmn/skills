@@ -8,6 +8,8 @@ In one repo, a test per acceptance criterion grew the tests to the size of the c
 - `skills/engineering/implement/SKILL.md`: "Test a behaviour only when it could break without anyone seeing it" in the "**Tests.**" bullet
 - `skills/engineering/tdd/SKILL.md`: "they are the agreement" in the "**Agreed seams.**" bullet
 - `docs/engineering/tdd.md`: "they count as that agreement"
+- `skills/engineering/tdd/tests.md`, `skills/engineering/tdd/mocking.md`: deleted; `SKILL.md` keeps one line each on expected values and boundary mocks
+- `docs/engineering/implement-spec.md`: "**Does it build test-first?**"; the repo's docs on what gets a test pin the seams
 - `skills/engineering/code-review/SKILL.md`: "A diff of docs or config only gets no review" in step 1; "do not ask the user for one" in step 2
 - `docs/engineering/implement.md`: the "**Tests.**" bullet of "## What one run does"; "## Which behaviours get a test"
 - `docs/engineering/code-review.md`: "A diff of docs or config only gets no review" under "## What it does"; "skipped without asking you" under "## Prerequisites"
