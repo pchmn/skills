@@ -4,7 +4,7 @@ Triage keeps three states (`needs-triage`, `ready-for-agent`, `wontfix`) for iss
 
 ## Upstream hooks
 - `skills/engineering/triage/SKILL.md`: rewritten whole; "Three **state** roles", "rewrite the issue's body as an agent brief"
-- `skills/engineering/triage/AGENT-BRIEF.md`: the opening paragraph ("what the issue's body becomes"); the PR example removed
+- `skills/engineering/triage/AGENT-BRIEF.md`: the opening paragraph ("what the issue's body becomes"); the examples removed (the principles keep their good and bad lines)
 - `skills/engineering/setup-matt-pocock-skills/triage-labels.md` and `docs/agents/triage-labels.md`: the three-state table with categories
 - `skills/engineering/setup-matt-pocock-skills/SKILL.md`: "three canonical triage states and the two categories"; the "PRs as a request surface" sentence removed from Section A
 - `skills/engineering/setup-matt-pocock-skills/issue-tracker-github.md` and `issue-tracker-gitlab.md`: `--label <state>`, "Rewrite an issue's body"; the "request surface" sections removed

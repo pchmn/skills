@@ -6,7 +6,7 @@ Style is not its job. Your linter checks that, and a review that flags what the 
 
 One [sub-agent](https://www.aihero.dev/ai-coding-dictionary/subagent) runs the review on Opus, with a fresh context, whatever model the session runs on. It confirms each finding by reading the code along the failure path, or by running it when that is cheap, before reporting it. A finding it can neither confirm nor rule out is marked plausible.
 
-A diff of docs or config only gets no review.
+A diff of docs only gets no review; config is reviewed, since it can break the build.
 
 ## When to reach for it
 
