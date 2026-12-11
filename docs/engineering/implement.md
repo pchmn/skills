@@ -28,7 +28,7 @@ The same setup configures the issue tracker the tickets live on, and the doc tha
 
 ## What one run does
 
-How it builds, and which checks it runs along the way, is the agent's call. The repo's docs say how to fetch a ticket, name a branch and write a pull request. What `implement` adds is what you expect of the run and the repo does not show:
+How it builds, and which checks it runs along the way, is the agent's call. The repo's docs say how to fetch a ticket (the run fetches its spec too, if it has one), name a branch and write a pull request. What `implement` adds is what you expect of the run and the repo does not show:
 
 - **UI no one has seen.** Before building, it lists each control, screen state or piece of information on screen the work adds, with where it is already shown: your design of record, the app, or the prototype the ticket names. When one is shown nowhere, even on a ticket that names a prototype made for earlier work, it stops and asks you to run `/prototype` in the session, then builds the variant you choose. A UI you reject goes back to `/prototype` the same way.
 - **Prototype branch.** When the ticket names one, the run starts from it and reverts the prototype's commit last, so the pull request keeps it and the default branch never gets it.
