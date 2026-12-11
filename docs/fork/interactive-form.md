@@ -10,6 +10,7 @@ A model-invoked skill that asks a grilling round, or any long question set, thro
 - `.claude-plugin/plugin.json`: `"./skills/productivity/interactive-form"` in `skills`
 - `README.md` and `skills/productivity/README.md`: the `interactive-form` entry under "Model-invoked"
 - `skills/engineering/ask-matt/SKILL.md`: "`/interactive-form`" in "## Standalone"
+- `skills/productivity/grilling/SKILL.md`: "Ask a round where the repo's docs say to ask it"
 
 ## On conflict
 - Keep the entries; take upstream's reordering or rewording of the lists around them.
