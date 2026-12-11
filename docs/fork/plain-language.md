@@ -8,7 +8,7 @@ Questions, titles, tickets, pull requests and ADRs are written in plain words th
 ## Upstream hooks
 - `skills/productivity/grilling/SKILL.md`: "three short lines at most" in the round format; "Write plainly."; "Before the first round, read what is already decided"; "answers a round with **go**"
 - `skills/engineering/domain-modeling/ADR-FORMAT.md`: "The title says the decision in plain words"; "**Revisit if**" in "## Optional sections"
-- `skills/engineering/setup-matt-pocock-skills/domain.md`: "**What it rests on has changed**" in "## When a change runs into an ADR"
+- `skills/engineering/setup-matt-pocock-skills/domain.md`: "what it rests on has changed" in "## When a change runs into an ADR"
 - `skills/engineering/setup-matt-pocock-skills/agent-skills-block.md`: "### Writing"
 - `skills/engineering/setup-matt-pocock-skills/SKILL.md`: "writing, branching, pull requests" in step 4
 - `docs/productivity/grilling.md`: "Answer a round with **go**" in "Can I cap the number of questions?"; "**Will it ever question a decision we already made?**"; three "It's working if" bullets
