@@ -34,15 +34,7 @@ Every issue carries exactly one category role and one state role, both set by wh
 
 An issue written after a conversation that already settled it is born `ready-for-agent` and never passes through `triage`.
 
-`wontfix` has three cases. The difference matters because only one of them writes to the knowledge base:
-
-| Why you're closing it | What happens |
-| --- | --- |
-| Already implemented | A one-line comment that points to where the feature already lives. Nothing goes into `.out-of-scope/`, because it's a built feature, not a rejected one, and a file there would break the dedup checks. |
-| Rejected bug | The reason in one line, then close. |
-| Rejected enhancement | A file in `.out-of-scope/`, linked from the closing comment, then close. |
-
-`.out-of-scope/` holds one markdown file per rejected **concept**, not per issue. Each file is a short design document, not a database row. It says what was rejected, why, and lists every issue that asked for it. `triage` reads the whole directory before it evaluates anything. It matches by concept, not keyword, so "night theme" matches `dark-mode.md`. When it finds a match, it shows you the old decision and asks if you still agree with it, instead of arguing the request again from the start.
+A `wontfix` closes with a one-line comment: where the feature already lives, or why it was rejected, so a later request for the same thing finds the reason.
 
 ## Verify, then rewrite the body
 
@@ -52,7 +44,7 @@ Before any [grilling](https://www.aihero.dev/ai-coding-dictionary/grilling), `tr
 - Failed to reproduce.
 - Not enough detail to try, which becomes a gap to grill.
 
-In the same pass, it runs two more checks against the codebase. The **redundancy** check asks if the feature is already implemented, and searches by domain concept, not by the issue's wording. The **prior rejection** check asks if `.out-of-scope/` already says no. Both checks are cheap, and a hit on either produces a `wontfix`.
+In the same pass, it runs two more checks. The **redundancy** check asks if the feature is already implemented, and searches by domain concept, not by the issue's wording. The **prior rejection** check searches closed `wontfix` issues the same way. Both checks are cheap, and a hit on either produces a `wontfix` or a question to you.
 
 All of this work makes one artifact good: the **agent brief**. When an issue moves to `ready-for-agent`, `triage` rewrites the issue's body as the brief, so the agent that picks it up reads one text and no thread. The tracker keeps the original wording in the body's edit history. Briefs are **durable** rather than precise, because an issue can sit in `ready-for-agent` for weeks while the code changes. So a brief names types, signatures and behavioural contracts, and never file paths or line numbers. If the repo has its own ticket template, the body follows that template and the same principles.
 
@@ -83,7 +75,7 @@ Yes. The tracker is config, not a hard-coded assumption: GitHub, GitLab, plain m
 - It reproduced the bug before anything reached `ready-for-agent`.
 - A `ready-for-agent` issue has a body that reads as a ticket, and no brief in its comments.
 - The briefs it writes name types and behaviours, and contain no file paths and no line numbers.
-- When a request you rejected six months ago comes back, it tells you and quotes the old reason instead of triaging it again.
+- When a request you rejected six months ago comes back, it finds the closed issue and quotes the old reason instead of triaging it again.
 
 ## Where it fits
 

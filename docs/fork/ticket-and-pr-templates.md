@@ -15,7 +15,7 @@ On a GitHub tracker, `setup-matt-pocock-skills` writes `.github/ISSUE_TEMPLATE/t
 
 ## On conflict
 - Keep upstream's change to the setup steps and re-apply the fork's four sentences.
-- `to-tickets` keeps upstream's own issue template: the fork overrides it from the tracker doc, never by editing `to-tickets`.
+- `to-tickets` has no template of its own: it follows the tracker doc's, else two lines of fallback. Drop upstream's issue and local-file templates when they come back.
 - If upstream ships templates of its own, compare before keeping two.
 - When upstream's `pr` skill changes its Summary, Evidence or Merge Danger guidance, carry the change into the pull request template's comments.
 
