@@ -226,6 +226,8 @@ Skills I use daily for code work.
 - **[implement-spec](./skills/engineering/implement-spec/SKILL.md)**: Implement a whole spec on one integration branch. Works the tickets as a task graph, running implementer subagents across the ready frontier for maximum concurrency, then closes out with `/code-review`.
 - **[wayfinder](./skills/engineering/wayfinder/SKILL.md)**: Plan a huge chunk of work, more than one agent session can hold, as a shared map of decision tickets on the issue tracker, and resolve them one at a time until the way to the destination is clear.
 - **[retro](./skills/engineering/retro/SKILL.md)**: Suggest improvements to the coding agent's environment (navigation, automated checks, coding standards, steering files, tooling) after a session, most severe first.
+- **[shift-left](./skills/engineering/shift-left/SKILL.md)**: Push a mistake you just corrected earlier in the feedback loop with a mechanical guardrail (types, lint, test, hook) instead of adding prose rules.
+- **[pr-retro](./skills/engineering/pr-retro/SKILL.md)**: Audit recent pull request reviews for recurring mistakes (2 or more PRs) and propose mechanical guardrails.
 
 **Model-invoked**
 
