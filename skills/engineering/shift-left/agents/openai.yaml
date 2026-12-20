@@ -1,0 +1,5 @@
+interface:
+  display_name: "Shift Left"
+  short_description: "Push a corrected mistake earlier in the feedback loop with a mechanical guardrail."
+policy:
+  allow_implicit_invocation: false

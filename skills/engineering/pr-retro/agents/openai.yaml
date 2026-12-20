@@ -1,0 +1,5 @@
+interface:
+  display_name: "PR Retro"
+  short_description: "Audit recent pull request reviews for recurring mistakes and propose mechanical guardrails."
+policy:
+  allow_implicit_invocation: false
