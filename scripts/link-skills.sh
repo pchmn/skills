@@ -22,13 +22,16 @@ DESTS=("$HOME/.claude/skills" "$HOME/.agents/skills")
 # skills are kept out. `in-progress/` IS still linked: it's public on purpose,
 # feedback wanted, and this local install is exactly where that feedback loop
 # runs.
+#
+# `prototype` is skipped: linking it would delete the prototype skill installed
+# from emilkowalski/skills, which has the same name.
 names=()
 srcs=()
 while IFS= read -r -d '' skill_md; do
   src="$(dirname "$skill_md")"
   names+=("$(basename "$src")")
   srcs+=("$src")
-done < <(find "$REPO/skills" -name SKILL.md -not -path '*/node_modules/*' -not -path '*/deprecated/*' -not -path '*/misc/*' -print0)
+done < <(find "$REPO/skills" -name SKILL.md -not -path '*/node_modules/*' -not -path '*/deprecated/*' -not -path '*/misc/*' -not -path '*/engineering/prototype/*' -print0)
 
 for DEST in "${DESTS[@]}"; do
   # If $DEST is a symlink that resolves into this repo, we'd end up writing the
