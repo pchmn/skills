@@ -5,7 +5,7 @@ description: "Implement a ticket or a spec end to end: branch, build, review, pu
 
 Take the work from a ticket (and its spec), a spec or the plan in the conversation to an open pull request. The repo's docs give the conventions, and win where they differ from what follows.
 
-- **UI no one has seen.** Before building, list what the work adds that the user sees or operates, each with where it is already shown: the design of record, the app, or the ticket's prototype (one made for earlier work shows only what it draws). When an item is shown nowhere, or the user rejects a UI you built, stop, ask the user to run `/prototype` in this session, and build the variant they choose. Do not offer design options in the conversation instead.
+- **UI no one has seen.** Build only UI the user has seen or agreed to: in the app, the design of record, the ticket or its prototype. Check what the prototype really draws. For anything else, or a UI they reject, stop and ask: `/prototype`, or a copy of something that exists.
 - **Prototype branch.** When the ticket names one, start from it and revert its commit last: the pull request keeps it in its history, the default branch never gets it.
 - **Tests.** Test a behaviour only when it could break without anyone seeing it: logic, a contract between parts, a bug being fixed. Test it once, at the highest level that stays fast. Check what only the screen shows by looking.
 - **Other sessions share the repo.** Revert a file with `git restore <path>`, never a whole-tree `git checkout -- .`.

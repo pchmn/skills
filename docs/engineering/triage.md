@@ -48,6 +48,10 @@ In the same pass, it runs two more checks. The **redundancy** check asks if the 
 
 All of this work makes one artifact good: the **agent brief**. When an issue moves to `ready-for-agent`, `triage` rewrites the issue's body as the brief, so the agent that picks it up reads one text and no thread. The tracker keeps the original wording in the body's edit history. Briefs are **durable** rather than precise, because an issue can sit in `ready-for-agent` for weeks while the code changes. So a brief names types, signatures and behavioural contracts, and never file paths or line numbers. If the repo has its own ticket template, the body follows that template and the same principles.
 
+## Check the prototype
+
+Grilling often adds something to the screen that an earlier prototype does not draw, such as a refresh button or an error state. Before `ready-for-agent`, `triage` tells you what the ticket adds on screen that nothing shows yet, and you agree on each: a prototype, or a copy of something that exists. The ticket records it, so [implement](https://aihero.dev/skills-implement) does not have to stop and ask.
+
 ## Common questions
 
 **I ran `/to-spec` and `/to-tickets`. Do I run `/triage` over those tickets?**
