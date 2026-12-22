@@ -52,7 +52,7 @@ Show counts and a one-line summary per item. Let the maintainer pick.
 
 ## Triage a specific issue
 
-1. **Gather context.** Read the full issue (body, comments, labels, dates). Explore the codebase using the project's domain glossary, respecting ADRs in the area. Search for an existing implementation of the requested behavior by domain concept (not just the request's wording), and report where you looked. If found, it's an already-implemented `wontfix` (step 5). Search closed `wontfix` issues the same way, and surface any that resembles this request with its closing reason.
+1. **Gather context.** Read the full issue (body, comments, labels, dates). Explore the codebase using the project's domain glossary, respecting ADRs in the area. Search for an existing implementation of the requested behavior by domain concept (not just the request's wording), and report where you looked. If found, it's an already-implemented `wontfix` (step 6). Search closed `wontfix` issues the same way, and surface any that resembles this request with its closing reason.
 
 2. **Recommend.** Tell the maintainer your category and state recommendation with reasoning, plus a brief codebase summary relevant to the request (including whether it's already implemented). Wait for direction.
 
@@ -60,7 +60,9 @@ Show counts and a one-line summary per item. Let the maintainer pick.
 
 4. **Grill (if needed).** If the request needs fleshing out, call the Skill tool twice, for "grilling" and "domain-modeling", and grill it into shape a round of questions at a time, sharpening domain terms and updating `GLOSSARY.md`/ADRs inline as decisions land. The maintainer is in the session, so every open question is settled here; none is parked on the issue.
 
-5. **Apply the outcome:**
+5. **Check the prototype.** Before `ready-for-agent`, list each control, screen state and piece of information the settled ticket puts on screen, including what the grilling added, each with where it is already shown: the design of record, the app, or the ticket's prototype. When one is shown nowhere, name it and ask the maintainer when its prototype is made: now, by running `/prototype` on the ticket's branch, or at implementation. The ticket says it on one line: `Prototype: on branch <branch>` or `Prototype: at implementation`. Done when every item has a place it is shown, or the ticket carries that line.
+
+6. **Apply the outcome:**
    - `ready-for-agent`: rewrite the issue's body as an agent brief ([AGENT-BRIEF.md](AGENT-BRIEF.md)), then swap the state label. The body is the brief, so post no comment.
    - For `wontfix`, close the issue with a one-line comment that depends on *why*:
      - **Already implemented**: point to where it lives.
