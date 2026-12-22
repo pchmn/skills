@@ -30,7 +30,7 @@ The same setup configures the issue tracker the tickets live on, and the doc tha
 
 How it builds, and which checks it runs along the way, is the agent's call. The repo's docs say how to fetch a ticket (the run fetches its spec too, if it has one), name a branch and write a pull request. What `implement` adds is what you expect of the run and the repo does not show:
 
-- **UI no one has seen.** Before building, it lists each control, screen state or piece of information on screen the work adds, with where it is already shown: your design of record, the app, or the prototype the ticket names. When one is shown nowhere, even on a ticket that names a prototype made for earlier work, it stops and asks you to run `/prototype` in the session, then builds the variant you choose. For an item that only copies an element the app already has, it proposes to build it like that one, and records your agreement on the ticket. It does not ask about an item the ticket's `Prototype: none` line covers. A UI you reject goes to `/prototype`.
+- **UI no one has seen.** It builds only UI you have seen or agreed to: in the app, your design of record, the ticket or its prototype, after checking what the prototype really draws. For anything else, or a UI you reject, it stops and asks: `/prototype`, or a copy of something that exists.
 - **Prototype branch.** When the ticket names one, the run starts from it and reverts the prototype's commit last, so the pull request keeps it and the default branch never gets it.
 - **Tests.** A behaviour gets a test only when it could break without anyone seeing it: logic, a contract between parts, a bug being fixed. Each is tested once, at the highest level that stays fast. What only the screen shows (layout, spacing, wording) is checked by looking.
 - **Other sessions share the repo.** To undo a file it runs `git restore <path>`, never a whole-tree `git checkout -- .`, which can throw away other work and which auto modes often block.
@@ -79,7 +79,7 @@ Only when the ticket splits into large parts that touch separate files and could
 ## It's working if
 
 - The session opens by reading the ticket and restating what it will build, rather than asking you what to build.
-- Before any UI code, it lists what the work puts on screen and where each piece is already shown, so you can call for a prototype before the build rather than after the pull request.
+- Before building UI you have not seen or agreed to, it stops and asks, rather than letting you find it in the pull request.
 - The work lands on its own branch, not on the one you were on.
 - Tests cover logic, contracts and fixed bugs, and none checks only a layout or a wording.
 - The `code-review` findings come back fixed, or named in the pull request, never dropped.
