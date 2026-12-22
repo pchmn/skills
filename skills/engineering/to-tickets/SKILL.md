@@ -32,7 +32,7 @@ Break the work into **tracer bullet** tickets.
 - A completed slice is demoable or verifiable on its own
 - Each slice is sized to fit in a single fresh context window
 - Any prefactoring should be done first
-- A ticket needs a validated prototype when it adds something the user sees or operates that neither the repo's design of record nor the app shows yet: a control, a screen state, or a piece of information on screen. Restyling, relabelling, or reusing a component where the design of record already places it needs none. In the quiz, ask the user when its prototype is made: now, on the ticket's branch, or at implementation. The ticket says it on one line: `Prototype: on branch <branch>` or `Prototype: at implementation`
+- A ticket needs a validated prototype when it adds something the user sees or operates that neither the repo's design of record nor the app shows yet: a control, a screen state, or a piece of information on screen. Restyling, relabelling, or reusing a component where the design of record already places it needs none. In the quiz, name each such item and ask the user whether its prototype is made now, on the ticket's branch, at implementation, or not at all. Recommend none when you can name the existing element it copies and where it goes, and a prototype when there is a design choice to make: a new screen, a new interaction, several plausible places. The user decides, never you alone. The ticket records the answer on one line: `Prototype: on branch <branch>`, `Prototype: at implementation` or `Prototype: none, <item> like <existing element>, <where>`
 
 </vertical-slice-rules>
 
