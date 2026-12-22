@@ -1,6 +1,8 @@
 ## What it does
 
-`code-review` looks for what the diff between `HEAD` and a fixed point you name (a commit, a branch, a tag, `main`) would break once merged. It hunts four kinds of problem: bugs (edge cases, errors left unhandled, races), regressions (callers of what changed, contracts across a process boundary, public and plugin APIs, stored data and migrations), drift from the [ticket](https://www.aihero.dev/ai-coding-dictionary/ticket), and the risks your repo lists for review.
+`code-review` looks for what the diff between `HEAD` and a fixed point you name (a commit, a branch, a tag, `main`) would break once merged. It hunts four kinds of problem: bugs, regressions in what depends on the change (callers, contracts, public and plugin APIs, stored data), drift from the [ticket](https://www.aihero.dev/ai-coding-dictionary/ticket), and the risks your repo lists for review.
+
+It then reads each changed function a second time with five questions, for the bugs a first reading misses: what if the state changes while it waits (time), does a failure pass for a success or leave something waiting (failure), does a key or a check match too much (scope), what can outside input get around (trust), and what happens empty, at the limit and just past it (limits).
 
 Style is not its job. Your linter checks that, and a review that flags what the linter already enforces buries the findings that matter.
 
@@ -45,6 +47,10 @@ The brief forbids it: the sub-agent reviews directly and spawns nothing.
 **Does it review my uncommitted work?**
 
 No. It diffs `<fixed-point>...HEAD`, which excludes staged and working-tree changes. Commit first.
+
+**Does it replace a review bot?**
+
+No. On four pull requests of one repo where review bots had reported 21 bugs, one review with the five questions found 12 of them, against 8 without. Those questions were written from the same bugs, so expect a smaller gain on new code. Splitting the work between two reviewers found 15 at twice the cost, which is why it stays at one.
 
 ## It's working if
 
