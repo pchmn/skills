@@ -1,6 +1,6 @@
 ## What it does
 
-`implement` builds work that has already been decided, from the ticket to an open pull request. You point it at a [ticket](https://www.aihero.dev/ai-coding-dictionary/ticket), a [spec](https://www.aihero.dev/ai-coding-dictionary/spec), or the plan you just agreed in the conversation. It starts the work's branch, builds it, tests the behaviours that could break unseen, runs [code-review](https://aihero.dev/skills-code-review), and opens the pull request.
+`implement` builds work that has already been decided, from the ticket to an open pull request. You point it at a [ticket](https://www.aihero.dev/ai-coding-dictionary/ticket), a [spec](https://www.aihero.dev/ai-coding-dictionary/spec), or the plan you just agreed in the conversation. It starts the work's branch, builds it, tests it as the repo's docs ask, runs [code-review](https://aihero.dev/skills-code-review), and opens the pull request.
 
 It never reopens the plan. There is no interview, no clarifying round, no proposal of a different approach. Whatever was settled upstream is the input, and the ticket's acceptance criteria are the bar the run is held to. That is what separates it from typing "build this" at a fresh [agent](https://www.aihero.dev/ai-coding-dictionary/agent), which often redesigns the work while it builds it, and stops at whatever it decides is done.
 
@@ -32,7 +32,6 @@ How it builds, and which checks it runs along the way, is the agent's call. The 
 
 - **UI no one has seen.** It builds only UI you have seen or agreed to: in the app, your design of record, the ticket or its prototype, after checking what the prototype really draws. For anything else, or a UI you reject, it stops and asks: `/prototype`, or a copy of something that exists.
 - **Prototype branch.** When the ticket names one, the run starts from it and reverts the prototype's commit last, so the pull request keeps it and the default branch never gets it.
-- **Tests.** A behaviour gets a test only when it could break without anyone seeing it: logic, a contract between parts, a bug being fixed. Each is tested once, at the highest level that stays fast. What only the screen shows (layout, spacing, wording) is checked by looking.
 - **Other sessions share the repo.** To undo a file it runs `git restore <path>`, never a whole-tree `git checkout -- .`, which can throw away other work and which auto modes often block.
 - **Builders.** The session writes the code itself. It spawns builder [subagents](https://www.aihero.dev/ai-coding-dictionary/subagent) on Sonnet only when the work splits into large parts on separate files, and each builder owns its part's checks.
 - **Review.** Before the pull request it runs [code-review](https://aihero.dev/skills-code-review) since the branch's merge-base, and fixes each finding or records why it stays. `code-review` runs its sub-agents on Opus whatever the session's model, so the review is never weaker than the model that wrote the diff.
@@ -42,7 +41,7 @@ One run covers one ticket. The tickets [to-tickets](https://aihero.dev/skills-to
 
 ## Which behaviours get a test
 
-A behaviour that could break without anyone seeing it (logic, a contract between parts, a bug being fixed) gets a test, so the run cannot call it done while nothing proves it. A behaviour already tested at one level is not tested again at each level below it, and a criterion only the screen shows is checked by looking at the screen. A run that turns every criterion into a test leaves a suite as large as the code, slow to run and costly to change, that mostly proves what a glance would.
+Your repo's docs decide, and `implement` adds no rule of its own. Write one there: with no rule, a run can turn every criterion into a test, and leave a suite as large as the code.
 
 A criterion no test can check (a device check, a screenshot) still counts. The run either meets it or names it in the pull request as unverified.
 
@@ -66,7 +65,7 @@ The body is written for that reader, and kept short. Besides what changed, it sa
 
 **One ticket burned 150k tokens. Am I using it wrong?**
 
-Probably not. The ticket is more likely too big. A run does codebase exploration, tests for the behaviours that could break unseen, the repo's checks and a review, so a non-trivial ticket exceeding 100k [tokens](https://www.aihero.dev/ai-coding-dictionary/token) is normal rather than a sign something broke. The fix is upstream. Right-size the tickets in [to-tickets](https://aihero.dev/skills-to-tickets) so each fits one fresh window. If a single ticket keeps going over, split it rather than raising the [effort](https://www.aihero.dev/ai-coding-dictionary/effort) level.
+Probably not. The ticket is more likely too big. A run does codebase exploration, tests, the repo's checks and a review, so a non-trivial ticket exceeding 100k [tokens](https://www.aihero.dev/ai-coding-dictionary/token) is normal rather than a sign something broke. The fix is upstream. Right-size the tickets in [to-tickets](https://aihero.dev/skills-to-tickets) so each fits one fresh window. If a single ticket keeps going over, split it rather than raising the [effort](https://www.aihero.dev/ai-coding-dictionary/effort) level.
 
 **`/implement #2` in a fresh session worked on something completely unrelated.**
 
@@ -81,7 +80,7 @@ Only when the ticket splits into large parts that touch separate files and could
 - The session opens by reading the ticket and restating what it will build, rather than asking you what to build.
 - Before building UI you have not seen or agreed to, it stops and asks, rather than letting you find it in the pull request.
 - The work lands on its own branch, not on the one you were on.
-- Tests cover logic, contracts and fixed bugs, and none checks only a layout or a wording.
+- The tests follow the repo's docs on what gets a test.
 - The `code-review` findings come back fixed, or named in the pull request, never dropped.
 - The pull request's body is short, and lists the choices the agent made that you may want to refuse.
 - The run ends on the pull request's URL as soon as it is open.
