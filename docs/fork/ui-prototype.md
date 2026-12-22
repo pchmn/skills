@@ -6,7 +6,7 @@ A ticket needs a validated prototype when it adds a control, a screen state or a
 - `skills/engineering/to-tickets/SKILL.md`: "needs a validated prototype" in `<vertical-slice-rules>`, and "A ticket whose prototype is made now" under "### 5. Publish the tickets"
 - `skills/engineering/implement/SKILL.md`: "where it is already shown" and "shows only what it draws" in the "**UI no one has seen.**" bullet, "start from it and revert its commit last" in the "**Prototype branch.**" bullet
 - `skills/engineering/code-review/SKILL.md`: "UI built without a validated prototype" in the "**Drift from the ticket**" bullet
-- `scripts/link-skills.sh`: "`prototype` is skipped", so relinking keeps the prototype skill the user installed from `emilkowalski/skills`
+- `scripts/link-skills.sh`: "Left out on purpose" names `prototype`, so relinking keeps the prototype skill the user installed from `emilkowalski/skills`
 - `docs/engineering/to-tickets.md`, `docs/engineering/implement.md`, `docs/engineering/code-review.md`: the same rule, under "## Blocking edges", the "**UI no one has seen.**" and "**Prototype branch.**" bullets of "## What one run does"
 
 ## On conflict
@@ -15,4 +15,4 @@ A ticket needs a validated prototype when it adds a control, a screen state or a
 
 ## Verify
 - `grep -ln "validated prototype" skills/engineering/{to-tickets,code-review}/SKILL.md` lists both, `grep -n "where it is already shown" skills/engineering/implement/SKILL.md` matches, and `grep -n "UI built without a validated prototype" skills/engineering/code-review/SKILL.md` matches.
-- `grep -n "engineering/prototype" scripts/link-skills.sh` matches.
+- `grep -nx "  prototype" scripts/link-skills.sh` finds nothing.

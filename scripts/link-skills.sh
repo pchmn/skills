@@ -5,8 +5,8 @@ set -euo pipefail
 # It is not a supported installer. Modifications to it, or requests for
 # modifications, will not be approved.
 #
-# Links all skills in the repository into the local skill directories used by
-# each agent harness:
+# Links the skills listed in SKILLS into the local skill directories used by
+# each agent harness, and removes the links to this repo's other skills:
 #   - ~/.claude/skills: Claude Code
 #   - ~/.agents/skills: Codex and other Agent Skills-compatible harnesses
 # Each entry is a symlink into this repo, so a `git pull` is all that's needed
@@ -15,26 +15,35 @@ set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 DESTS=("$HOME/.claude/skills" "$HOME/.agents/skills")
 
-# Collect the repo's skills once, link into every destination. `deprecated/`
-# is retired, and `misc/` is kept around but rarely used and not promoted (see
-# each bucket's own README): neither belongs in a daily-driver skill
-# directory, so both are skipped here, same as everywhere else non-promoted
-# skills are kept out. `in-progress/` IS still linked: it's public on purpose,
-# feedback wanted, and this local install is exactly where that feedback loop
-# runs.
-#
-# `prototype` is skipped: linking it would delete the prototype skill installed
-# from emilkowalski/skills, which has the same name.
-#
-# `code-review`, `implement` and `implement-spec` are skipped: a personal skill
-# hides the project skill of the same name, and projects adapt these to their own.
-names=()
+# Left out on purpose: `code-review`, `implement` and `implement-spec`, since a
+# personal skill hides the project skill of the same name, and `prototype`, which
+# would replace the one installed from emilkowalski/skills.
+SKILLS=(
+  domain-modeling
+  grill-with-docs
+  grilling
+  interactive-form
+  pr
+  pr-retro
+  retro
+  setup-matt-pocock-skills
+  shift-left
+  teach
+  to-spec
+  to-tickets
+  triage
+  writing-for-agents
+)
+
 srcs=()
-while IFS= read -r -d '' skill_md; do
-  src="$(dirname "$skill_md")"
-  names+=("$(basename "$src")")
+for name in "${SKILLS[@]}"; do
+  src="$(find "$REPO/skills" -path "*/$name/SKILL.md" -not -path '*/node_modules/*' -not -path '*/deprecated/*' -exec dirname {} \;)"
+  if [ ! -d "$src" ]; then
+    echo "error: expected exactly one skill named $name in $REPO/skills." >&2
+    exit 1
+  fi
   srcs+=("$src")
-done < <(find "$REPO/skills" -name SKILL.md -not -path '*/node_modules/*' -not -path '*/deprecated/*' -not -path '*/misc/*' -not -path '*/engineering/prototype/*' -not -path '*/engineering/code-review/*' -not -path '*/engineering/implement/*' -not -path '*/engineering/implement-spec/*' -print0)
+done
 
 for DEST in "${DESTS[@]}"; do
   # If $DEST is a symlink that resolves into this repo, we'd end up writing the
@@ -53,8 +62,23 @@ for DEST in "${DESTS[@]}"; do
 
   mkdir -p "$DEST"
 
-  for i in "${!names[@]}"; do
-    name="${names[$i]}"
+  for link in "$DEST"/*; do
+    [ -L "$link" ] || continue
+    case "$(readlink "$link")" in
+      "$REPO"/skills/*) ;;
+      *) continue ;;
+    esac
+    case " ${SKILLS[*]} " in
+      *" $(basename "$link") "*) ;;
+      *)
+        rm "$link"
+        echo "unlinked $(basename "$link") ($DEST)"
+        ;;
+    esac
+  done
+
+  for i in "${!SKILLS[@]}"; do
+    name="${SKILLS[$i]}"
     src="${srcs[$i]}"
     target="$DEST/$name"
 
