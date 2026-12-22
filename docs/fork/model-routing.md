@@ -7,6 +7,7 @@ Routing every ticket through builders cost more than it saved: on two tickets th
 ## Upstream hooks
 - `skills/engineering/implement/SKILL.md`: the "**Builders.**" bullet
 - `skills/engineering/code-review/SKILL.md`: "on Opus" in step 3, "**Spawn one sub-agent**"
+- `scripts/link-skills.sh`: "`code-review`, `implement` and `implement-spec` are skipped", so a project's own copy is the one that loads
 - `docs/engineering/implement.md`: the "**Builders.**" bullet of "## What one run does", and the question "When does it spawn builders?"
 - `docs/engineering/code-review.md`: the question "Which model runs the review?"
 

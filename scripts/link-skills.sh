@@ -25,13 +25,16 @@ DESTS=("$HOME/.claude/skills" "$HOME/.agents/skills")
 #
 # `prototype` is skipped: linking it would delete the prototype skill installed
 # from emilkowalski/skills, which has the same name.
+#
+# `code-review`, `implement` and `implement-spec` are skipped: a personal skill
+# hides the project skill of the same name, and projects adapt these to their own.
 names=()
 srcs=()
 while IFS= read -r -d '' skill_md; do
   src="$(dirname "$skill_md")"
   names+=("$(basename "$src")")
   srcs+=("$src")
-done < <(find "$REPO/skills" -name SKILL.md -not -path '*/node_modules/*' -not -path '*/deprecated/*' -not -path '*/misc/*' -not -path '*/engineering/prototype/*' -print0)
+done < <(find "$REPO/skills" -name SKILL.md -not -path '*/node_modules/*' -not -path '*/deprecated/*' -not -path '*/misc/*' -not -path '*/engineering/prototype/*' -not -path '*/engineering/code-review/*' -not -path '*/engineering/implement/*' -not -path '*/engineering/implement-spec/*' -print0)
 
 for DEST in "${DESTS[@]}"; do
   # If $DEST is a symlink that resolves into this repo, we'd end up writing the
