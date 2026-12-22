@@ -20,7 +20,6 @@ DESTS=("$HOME/.claude/skills" "$HOME/.agents/skills")
 # would replace the one installed from emilkowalski/skills.
 SKILLS=(
   domain-modeling
-  grill-with-docs
   grilling
   interactive-form
   pr
@@ -29,8 +28,6 @@ SKILLS=(
   setup-matt-pocock-skills
   shift-left
   teach
-  to-spec
-  to-tickets
   triage
   writing-for-agents
 )
