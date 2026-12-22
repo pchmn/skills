@@ -60,7 +60,9 @@ Show counts and a one-line summary per item. Let the maintainer pick.
 
 4. **Grill (if needed).** If the request needs fleshing out, call the Skill tool twice, for "grilling" and "domain-modeling", and grill it into shape a round of questions at a time, sharpening domain terms and updating `GLOSSARY.md`/ADRs inline as decisions land. The maintainer is in the session, so every open question is settled here; none is parked on the issue.
 
-5. **Check the prototype.** Before `ready-for-agent`, list each control, screen state and piece of information the settled ticket puts on screen, including what the grilling added, each with where it is already shown: the design of record, the app, or the ticket's prototype. When one is shown nowhere, name it and ask the maintainer when its prototype is made: now, by running `/prototype` on the ticket's branch, or at implementation. The ticket says it on one line: `Prototype: on branch <branch>` or `Prototype: at implementation`. Done when every item has a place it is shown, or the ticket carries that line.
+5. **Check the prototype.** Before `ready-for-agent`, list each control, screen state and piece of information the settled ticket puts on screen, including what the grilling added, each with where it is already shown: the design of record, the app, or the ticket's prototype. When one is shown nowhere, name it and ask the maintainer when its prototype is made, recommending now, since `implement` stops for it otherwise. The ticket says it on one line, kept when its body is rewritten:
+   - **Now**, `Prototype: on branch <branch>`: cut the ticket's branch as the repo's Branching convention says, ask the maintainer to run `/prototype` on it, commit the prototype with the chosen variant without promoting it into the code, and push the branch. Done when the chosen variant draws every item that was shown nowhere.
+   - **At implementation**, `Prototype: at implementation`: done when the ticket carries the line.
 
 6. **Apply the outcome:**
    - `ready-for-agent`: rewrite the issue's body as an agent brief ([AGENT-BRIEF.md](AGENT-BRIEF.md)), then swap the state label. The body is the brief, so post no comment.

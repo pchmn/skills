@@ -50,7 +50,7 @@ All of this work makes one artifact good: the **agent brief**. When an issue mov
 
 ## Check the prototype
 
-Grilling often adds something to the screen that an earlier prototype does not draw, such as a refresh button or an error state. Before `ready-for-agent`, `triage` lists what the ticket puts on screen and where each item is already shown. If one is shown nowhere, it asks you when to prototype it: now, or at implementation. Without this check, [implement](https://aihero.dev/skills-implement) finds the gap and stops before building.
+Grilling often adds something to the screen that an earlier prototype does not draw, such as a refresh button or an error state. Before `ready-for-agent`, `triage` lists what the ticket puts on screen and where each item is already shown. If one is shown nowhere, it asks you when to prototype it: now, or at implementation. It recommends now, because [implement](https://aihero.dev/skills-implement) otherwise stops before building to ask for the prototype. A prototype made now is committed and pushed on the ticket's branch, and the ticket becomes `ready-for-agent` once the variant you chose draws everything that was missing.
 
 ## Common questions
 
