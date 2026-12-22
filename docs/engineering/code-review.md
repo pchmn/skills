@@ -2,7 +2,7 @@
 
 `code-review` looks for what the diff between `HEAD` and a fixed point you name (a commit, a branch, a tag, `main`) would break once merged. It hunts four kinds of problem: bugs, regressions in what depends on the change (callers, contracts, public and plugin APIs, stored data), drift from the [ticket](https://www.aihero.dev/ai-coding-dictionary/ticket), and the risks your repo lists for review.
 
-It then reads each changed function a second time with five questions, for the bugs a first reading misses: what if the state changes while it waits (time), does a failure pass for a success or leave something waiting (failure), does a key or a check match too much (scope), what can outside input get around (trust), and what happens empty, at the limit and just past it (limits).
+In the same review, it asks five questions of each changed function: what if the state changes while it waits (time), does a failure pass for a success or leave something waiting (failure), does a key or a check match too much (scope), what can outside input get around (trust), and what happens empty, at the limit and just past it (limits).
 
 Style is not its job. Your linter checks that, and a review that flags what the linter already enforces buries the findings that matter.
 

@@ -1,6 +1,6 @@
 # Review what breaks
 
-`code-review` looks for what a diff would break once merged (bugs, regressions, drift from the ticket, the risks the repo lists in `docs/agents/review.md` or `CODING_STANDARDS.md`), with one Opus sub-agent that verifies each finding before reporting it, and reads each changed function a second time for time, failure, scope, trust and limits. Upstream's Standards axis and its Fowler smell baseline are gone: the linter checks style. `to-tickets` publishes through the tracker doc with no local-file branch and no template of its own, and keeps the wide refactor to one line. `triage` drops `.out-of-scope/` and searches closed `wontfix` issues instead.
+`code-review` looks for what a diff would break once merged (bugs, regressions, drift from the ticket, the risks the repo lists in `docs/agents/review.md` or `CODING_STANDARDS.md`), with one Opus sub-agent that verifies each finding before reporting it, and asks five questions of each changed function, on time, failure, scope, trust and limits. Upstream's Standards axis and its Fowler smell baseline are gone: the linter checks style. `to-tickets` publishes through the tracker doc with no local-file branch and no template of its own, and keeps the wide refactor to one line. `triage` drops `.out-of-scope/` and searches closed `wontfix` issues instead.
 
 ## Upstream hooks
 - `skills/engineering/code-review/SKILL.md`, `docs/engineering/code-review.md`: rewritten whole
